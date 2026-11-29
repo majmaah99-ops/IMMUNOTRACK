@@ -2,8 +2,9 @@ import { calculateNLR } from './immuneEngine.js';
 
 /**
  * Source: NASA OSDR OSD-569, LSDS-7 CBC transformed CSV.
- * Values transcribed from a PUBLIC THIRD-PARTY MIRROR of the NASA-origin file.
- * Original NASA file was not fetched/byte-verified in this build.
+ * Values were first transcribed from a public mirror of NASA-origin CBC data.
+ * On 2026-11-29, a GitHub Actions verification fetched the official NASA-hosted
+ * transformed file and confirmed a byte-for-byte mirror match (SHA-256 below).
  * Study participants are anonymized; do not treat these as flight-time measurements.
  *
  * Public mirror:
@@ -16,7 +17,15 @@ export const nasaEvidence = Object.freeze({
   study: 'NASA OSDR OSD-569 — Inspiration4 CBC',
   subject: 'C001 (anonymized)',
   units: 'cells/µL',
-  provenance: 'NASA-origin values transcribed from public third-party mirror; independent original-file verification pending',
+  provenance: 'Public mirror independently matched byte-for-byte against the NASA-hosted OSD-569 transformed CBC file on 2026-11-29; this does not establish clinical accuracy',
+  verification: Object.freeze({
+    status: 'primary-byte-match-confirmed',
+    date: '2026-11-29',
+    sha256: '32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f',
+    bytes: 9317,
+    primaryDownloadUrl: 'https://osdr.nasa.gov/geode-py/ws/studies/OSD-569/download?source=datamanager&file=LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv',
+    evidenceRunUrl: 'https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116'
+  }),
   sourceFile: 'LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv',
   sourceUrl: 'https://osdr.nasa.gov/bio/repo/data/studies/OSD-569',
   mirrorUrl: 'https://github.com/ibeastmanish/ASCLEPIUS/blob/main/data/raw/LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv',
@@ -33,7 +42,7 @@ export function summarizeNasaEvidence(study = nasaEvidence) {
   const samples = study.samples.map(sample => ({
     ...sample,
     nlr: calculateNLR(sample.neutrophils, sample.lymphocytes),
-    source: 'NASA OSDR — public mirror (original not independently verified)'
+    source: 'NASA OSDR — mirror byte-matched to NASA-hosted transformed CSV on 2026-11-29'
   }));
   const before = samples.filter(r => r.sampleId.includes('_L-')).map(r => r.nlr).sort((a,b)=>a-b);
   if (before.length !== 3 || before.some(v => v === null)) throw new Error('Three valid preflight samples are required');
