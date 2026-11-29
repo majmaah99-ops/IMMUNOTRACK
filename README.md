@@ -28,6 +28,18 @@ IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-20
 - Client-side processing: the analysis does not send data to a remote model or API.
 - Automated unit tests using Node's native test runner.
 
+## Competitive Advantage
+
+IMMUNOTRACK 2.0 is an exploratory research prototype. Its **design differentiators**, rather than experimentally established superiority over other products, are:
+
+- **Focused immune-monitoring concept:** Instead of attempting to diagnose many unrelated conditions, it explores the neutrophil-to-lymphocyte ratio (NLR) as a non-specific trend indicator using individual baseline measurements.
+- **Transparent data provenance:** The mission scenarios are explicitly **synthetic**, manual entries are labeled **user-entered and not instrument-verified**, and a **separate research panel** shows traceable CBC observations attributed to NASA OSDR-569/Inspiration4 through a public third-party mirror. Independent verification against the original NASA source file is still pending; these research measurements are not fed into the simulation baseline.
+- **Explainable, rule-based interpretation:** The prototype calculates NLR, checks for a relative increase against the baseline and three consecutive rising valid-format monitoring readings, and displays why a *research-only review prompt* appeared. Reported sleep is optional contextual information in synthetic scenarios, **not evidence of causation or a prerequisite for the alert**.
+- **Data-quality-aware behavior:** The software withholds a trend interpretation when measurements are missing, explicitly unusable, or insufficient. This helps demonstrate cautious software handling, but **cannot confirm that a plausible device measurement is accurate or guarantee crew safety**.
+- **Individual reference approach:** The demo uses the median of at least three eligible baseline measurements for the same simulated or manually entered individual, rather than applying another person's baseline or a population-wide value. This approach has **not yet demonstrated clinical validity or improved health outcomes**.
+
+**Evidence boundary:** These are implementation characteristics and research goals, not verified competitive rankings, validated disease predictions, medical certifications, or proof of superior clinical performance. Hardware integration, independent data validation, and Earth-based human testing remain future work.
+
 ## Data provenance
 
 **Two deliberately separate data tracks**:
