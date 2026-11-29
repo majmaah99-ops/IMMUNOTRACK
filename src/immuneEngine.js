@@ -3,7 +3,8 @@ export const DEMO_SETTINGS = Object.freeze({ trendPercent: 18, minBaselineSample
 
 export function calculateNLR(neutrophils, lymphocytes) {
   if (![neutrophils, lymphocytes].every(v => typeof v === 'number' && Number.isFinite(v)) || neutrophils < 0 || lymphocytes <= 0) return null;
-  return neutrophils / lymphocytes;
+  const ratio = neutrophils / lymphocytes;
+  return Number.isFinite(ratio) ? ratio : null; // avoid non-finite ratios from finite but extreme inputs
 }
 export function computeBaseline(readings) {
   const values = readings.map(r => r.nlr).filter(v => typeof v === 'number' && Number.isFinite(v) && v >= 0);
