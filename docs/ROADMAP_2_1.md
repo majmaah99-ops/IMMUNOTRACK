@@ -34,7 +34,7 @@ Status: **Approved by project owner on 24 November 2026**. This is a development
 
 ## Phase 3 — Evaluation / evidence
 
-**29 November 2026 C1/C2 progress:** A GitHub Actions development-branch run passed **53/53 JavaScript tests**, **8/8 Python source-verifier fixture tests**, and a production build. The expanded cases include extreme arithmetic, unit-conversion overflow, missingness thresholds, calendar validity, sorting and provenance. C1/C2 remain partly open for *device-level quality and independent clinical/measurement validity*; see [`VALIDATION_REPORT.md`](../VALIDATION_REPORT.md).
+**29 November 2026 C1/C2 progress:** A GitHub Actions development-branch run passed **54/54 JavaScript tests**, **8/8 Python source-verifier fixture tests**, and a production build. The expanded cases include extreme arithmetic, unit-conversion overflow, missingness thresholds, calendar validity, sorting and provenance. C1/C2 remain partly open for *device-level quality and independent clinical/measurement validity*; see [`VALIDATION_REPORT.md`](../VALIDATION_REPORT.md).
 
 
 - [ ] **C1** Independent NLR arithmetic test vectors and units.
