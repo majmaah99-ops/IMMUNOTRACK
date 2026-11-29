@@ -26,7 +26,7 @@ test('NASA-origin mirrored source has verified primary byte-match metadata', () 
   assert.equal(nasaEvidence.verification.status, 'primary-byte-match-confirmed');
   assert.equal(nasaEvidence.verification.bytes, 9317);
   assert.equal(nasaEvidence.verification.sha256, '32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f');
-  assert.match(nasaEvidence.verification.primaryDownloadUrl, /osdr\\.nasa\\.gov/);
+  assert.ok(nasaEvidence.verification.primaryDownloadUrl.startsWith('https://osdr.nasa.gov/'));
   assert.ok(nasaEvidence.verification.evidenceRunUrl.includes('/actions/runs/46290777116'));
   assert.ok(nasaEvidence.sourceUrl.includes('OSD-569'));
 });
