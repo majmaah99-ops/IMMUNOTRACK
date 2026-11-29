@@ -20,8 +20,13 @@ test('preflight reference only uses the same anonymized subject before flight', 
   assert.ok(out.changePercent > 0);
   assert.ok(out.samples[3].phase.startsWith('Postflight'));
 });
-test('source is labeled as third-party mirror pending primary verification', () => {
+test('NASA-origin mirrored source has verified primary byte-match metadata', () => {
   assert.match(nasaEvidence.provenance, /mirror/i);
-  assert.match(nasaEvidence.provenance, /pending/i);
+  assert.match(nasaEvidence.provenance, /byte-for-byte/i);
+  assert.equal(nasaEvidence.verification.status, 'primary-byte-match-confirmed');
+  assert.equal(nasaEvidence.verification.bytes, 9317);
+  assert.equal(nasaEvidence.verification.sha256, '32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f');
+  assert.match(nasaEvidence.verification.primaryDownloadUrl, /osdr\\.nasa\\.gov/);
+  assert.ok(nasaEvidence.verification.evidenceRunUrl.includes('/actions/runs/46290777116'));
   assert.ok(nasaEvidence.sourceUrl.includes('OSD-569'));
 });
