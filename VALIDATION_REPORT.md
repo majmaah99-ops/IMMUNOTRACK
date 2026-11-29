@@ -21,12 +21,12 @@ The core is an interpretable **JavaScript rules engine, not a trained machine-le
 
 **Primary code evidence**
 
-- [`src/immuneEngine.js`](../src/immuneEngine.js) — NLR, baseline, trend and insufficient-data rules
-- [`src/scenarios.js`](../src/scenarios.js) — three explicitly synthetic scenarios
-- [`src/manualInput.js`](../src/manualInput.js) — units, dates, source labels, export
-- [`src/ManualPanel.jsx`](../src/ManualPanel.jsx) — manual-input interface
-- [`src/nasaEvidence.js`](../src/nasaEvidence.js) — NASA-attributed descriptive observations and provenance
-- [`README.md`](../README.md) — study links, intended use, limitations and roadmap
+- [`src/immuneEngine.js`](src/immuneEngine.js) — NLR, baseline, trend and insufficient-data rules
+- [`src/scenarios.js`](src/scenarios.js) — three explicitly synthetic scenarios
+- [`src/manualInput.js`](src/manualInput.js) — units, dates, source labels, export
+- [`src/ManualPanel.jsx`](src/ManualPanel.jsx) — manual-input interface
+- [`src/nasaEvidence.js`](src/nasaEvidence.js) — NASA-attributed descriptive observations and provenance
+- [`README.md`](README.md) — study links, intended use, limitations and roadmap
 
 ## 2. Automated test execution — observed result
 
