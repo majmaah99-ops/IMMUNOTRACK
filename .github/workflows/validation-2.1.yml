@@ -1,0 +1,44 @@
+name: IMMUNOTRACK 2.1 Validation
+
+on:
+  push:
+    branches: [development-2.1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  software-validation:
+    name: C1-C2 deterministic validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install application dependencies
+        run: npm install
+      - name: Run JavaScript numerical and input-quality tests
+        run: npm test
+      - name: Run Python source-verifier unit tests (offline synthetic fixtures)
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Production build (includes automatic JS tests)
+        run: npm run build
+
+  primary-source-check:
+    name: Attempt NASA primary-source CSV verification (separate evidence)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve official NASA CBC file and compare with separately fetched mirror
+        id: primary
+        continue-on-error: true
+        run: python3 scripts/verify_nasa_source.py --download-official --fetch-mirror --output validation_evidence/nasa-source-check.json
+      - name: Publish provenance result as inspectable build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nasa-osdr569-primary-source-verification
+          path: validation_evidence/nasa-source-check.json
+          if-no-files-found: error
