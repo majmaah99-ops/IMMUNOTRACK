@@ -10,7 +10,7 @@ IMMUNOTRACK 2.0 explores a locally computed approach to longitudinal immune-heal
 
 ## 🎯 NASA Research Alignment
 
-IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-201** (Monitoring immune functions during spaceflight). Our research goal is to provide a locally running decision-support tool to help crews interpret immune data such as NLR, with a future pathway to onboard measurements. The mission-simulation engine uses synthetic measurements. A separate evidence panel also calculates NLR from four traceable Inspiration4 CBC rows attributed to NASA OSDR OSD-569 via a publicly accessible third-party mirror; direct original-file verification remains pending. The prototype has not replaced or reduced reliance on Earth-based laboratories.
+IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-201** (Monitoring immune functions during spaceflight). Our research goal is to provide a locally running decision-support tool to help crews interpret immune data such as NLR, with a future pathway to onboard measurements. The mission-simulation engine uses synthetic measurements. A separate evidence panel also calculates NLR from four traceable Inspiration4 CBC rows attributed to NASA OSDR OSD-569 via a publicly accessible third-party mirror; a 29 November 2026 GitHub Actions audit fetched the official NASA-hosted transformed CSV and confirmed a byte-for-byte match with the public mirror. The prototype has not replaced or reduced reliance on Earth-based laboratories.
 
 **Scope clarification:** This paragraph describes the *intended research alignment and future goal*. This prototype has not been clinically validated, flown in space, integrated with onboard diagnostic hardware, or demonstrated to replace Earth-based laboratories.
 
@@ -30,14 +30,14 @@ IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-20
 
 ## Validation evidence (draft)
 
-The [Validation Report (draft, 29 November 2026)](VALIDATION_REPORT.md) distinguishes the observed **27/27 unit-test passes and successful production build** from **pending** NASA original-source verification, clinical evaluation, false-alert benchmarking, user research, and browser testing. This is documentation of post-event development and **not part of the verified original Space Apps submission**.
+The [Validation Report (draft, 29 November 2026)](VALIDATION_REPORT.md) documents **53/53 JavaScript tests and 8/8 Python verifier tests passing on the development branch**, plus a **verified byte match** between the NASA-hosted OSD-569 transformed CSV and the public mirror. Clinical evaluation, false-alert benchmarking, user research, and browser testing remain open. This is documentation of post-event development and **not part of the verified original Space Apps submission**.
 
 ## Competitive Advantage
 
 IMMUNOTRACK 2.0 is an exploratory research prototype. Its **design differentiators**, rather than experimentally established superiority over other products, are:
 
 - **Focused immune-monitoring concept:** Instead of attempting to diagnose many unrelated conditions, it explores the neutrophil-to-lymphocyte ratio (NLR) as a non-specific trend indicator using individual baseline measurements.
-- **Transparent data provenance:** The mission scenarios are explicitly **synthetic**, manual entries are labeled **user-entered and not instrument-verified**, and a **separate research panel** shows traceable CBC observations attributed to NASA OSDR-569/Inspiration4 through a public third-party mirror. Independent verification against the original NASA source file is still pending; these research measurements are not fed into the simulation baseline.
+- **Transparent data provenance:** The mission scenarios are explicitly **synthetic**, manual entries are labeled **user-entered and not instrument-verified**, and a **separate research panel** shows traceable CBC observations attributed to NASA OSDR-569/Inspiration4 through a public third-party mirror. An independent 29 November 2026 audit confirmed a byte-for-byte match with a NASA-hosted original transformed CSV; these research measurements are not fed into the simulation baseline.
 - **Explainable, rule-based interpretation:** The prototype calculates NLR, checks for a relative increase against the baseline and three consecutive rising valid-format monitoring readings, and displays why a *research-only review prompt* appeared. Reported sleep is optional contextual information in synthetic scenarios, **not evidence of causation or a prerequisite for the alert**.
 - **Data-quality-aware behavior:** The software withholds a trend interpretation when measurements are missing, explicitly unusable, or insufficient. This helps demonstrate cautious software handling, but **cannot confirm that a plausible device measurement is accurate or guarantee crew safety**.
 - **Individual reference approach:** The demo uses the median of at least three eligible baseline measurements for the same simulated or manually entered individual, rather than applying another person's baseline or a population-wide value. This approach has **not yet demonstrated clinical validity or improved health outcomes**.
@@ -60,11 +60,13 @@ IMMUNOTRACK 2.0 is an exploratory research prototype. Its **design differentiato
 
 The preflight reference number shown in the research panel is the **median of these three C001 preflight NLR values**, not an externally validated medical cutoff. This reference is **not transferred to simulated astronauts A/B/C**. The previously suggested arbitrary number `2.27` was not validated and is not used.
 
-**Provenance and verification limits:** The mirror repository publishes a manifest claiming a NASA-origin download, fetched Nov 3, 2026, with SHA-256 `32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f` for the full source CSV. We have inspected the mirrored text and identified the exact four rows, **but could not download the original NASA file to independently verify that the mirror matches the primary source byte-for-byte**. The selected C001 rows do not involve the separately reported C003 L-92 data-column anomaly. Treat these values as *NASA-origin, publicly mirrored, pending primary verification*, not independently validated NASA records.
+**Source integrity verification (29 Nov 2026):** A [GitHub Actions validation run](https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116) independently retrieved `LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv` from NASA's official OSDR-569 GEODE download endpoint and separately fetched the public third-party mirror. Both files were **9,317 bytes** and **byte-for-byte identical**, with SHA-256 `32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f`. All four C001 sample identifiers, absolute neutrophil and lymphocyte counts, and NLR calculations were cross-checked. The official NASA request redirected to NASA's data storage service. This establishes **file-level source integrity for this public transformed file**, not laboratory instrument accuracy, human clinical validity, or proof of a spaceflight health effect. The selected C001 rows do not involve the separately reported C003 L-92 column anomaly.
 
 - [NASA OSDR study OSD-569](https://osdr.nasa.gov/bio/repo/data/studies/OSD-569)
 - [Public mirror source CSV](https://github.com/ibeastmanish/ASCLEPIUS/blob/main/data/raw/LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv)
 - [Public mirror provenance manifest](https://github.com/ibeastmanish/ASCLEPIUS/blob/main/data/manifest.json)
+- [NASA official transformed CBC file](https://osdr.nasa.gov/geode-py/ws/studies/OSD-569/download?source=datamanager&file=LSDS-7_Complete_Blood_Count_CBC_TRANSFORMED.csv)
+- [Reproducible source-verification evidence](https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116)
 - [NASA OSDR repository](https://osdr.nasa.gov/)
 - [NASA Human Research Roadmap](https://humanresearchroadmap.nasa.gov/)
 
@@ -119,7 +121,7 @@ Analysis is implemented entirely in client-side JavaScript with no backend depen
 
 ## 🧪 Validation & Hardware Integration Plan
 
-**Current status:** This is a browser-based research prototype; no physical blood analyzer, clinical workflow, NASA analog campaign, or spacecraft hardware is connected or tested. All A/B/C mission scenarios are synthetic. A separate research panel computes NLR from selected Inspiration4 CBC rows attributed to NASA OSDR-569 through a public third-party mirror; independent verification of the original NASA file remains pending.
+**Current status:** This is a browser-based research prototype; no physical blood analyzer, clinical workflow, NASA analog campaign, or spacecraft hardware is connected or tested. All A/B/C mission scenarios are synthetic. A separate research panel computes NLR from selected Inspiration4 CBC rows attributed to NASA OSDR-569 through a public third-party mirror byte-matched against the official NASA-hosted transformed source on 29 November 2026.
 
 **Why hardware matters:** Software cannot make an unreliable measurement reliable. A proposed future interface would accept data from a qualified, calibrated point-of-care (PoC) blood analyzer after verifying its measurement method, units, sample and instrument identifiers, calibration/quality-control status, timestamps, transport integrity, and traceable provenance. **rHEALTH ONE is an illustrative technology reference, not a device integrated with, certified for, or endorsed as compatible with IMMUNOTRACK.** Published research describes an rHEALTH ONE cytometry demonstration on the ISS; this does not mean it outputs our required differential blood counts or offers an integration API.
 
