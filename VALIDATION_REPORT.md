@@ -7,7 +7,7 @@
 **Scope:** Source-level software unit tests, research-data provenance, operational build evidence, and outstanding evaluation tasks  
 **Development branch:** `development-2.1` (post-event work). This document is **not evidence of the NASA Space Apps submission package**.
 
-> **Executive finding (updated 29 Nov 2026):** IMMUNOTRACK implements a deterministic NLR calculation and transparent experimental trend rules. A GitHub Actions run on `development-2.1` passed **53/53 JavaScript tests and 8/8 Python source-verifier tests** and built the app successfully. The NASA-hosted OSD-569 transformed CBC file was independently retrieved and found **byte-for-byte identical** to the public mirror (9,317 bytes; SHA-256 `32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f`). These findings establish narrow **software correctness and public source integrity**, not diagnostic performance, instrument accuracy, human-subject benefit, NASA flight qualification, or Global Awards eligibility.
+> **Executive finding (updated 29 Nov 2026):** IMMUNOTRACK implements a deterministic NLR calculation and transparent experimental trend rules. A GitHub Actions run on `development-2.1` passed **54/54 JavaScript tests and 8/8 Python source-verifier tests** and built the app successfully. The NASA-hosted OSD-569 transformed CBC file was independently retrieved and found **byte-for-byte identical** to the public mirror (9,317 bytes; SHA-256 `32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f`). These findings establish narrow **software correctness and public source integrity**, not diagnostic performance, instrument accuracy, human-subject benefit, NASA flight qualification, or Global Awards eligibility.
 
 ## 1. Scope and system under test
 
@@ -39,14 +39,14 @@ The core is an interpretable **JavaScript rules engine, not a trained machine-le
 | Framework | Node built-in test runner (`node --test src/*.test.js`), then Vite production build |
 | Production test outcomes (`main`) | **27/27 passed, 0 failed** (historical production build; unchanged) |
 | Development validation run | [GitHub Actions run 46290777116](https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116), commit `c63ebbeab05b353e7bc11764e91ef8ffa439045f` (`development-2.1`) |
-| Development JavaScript tests | **53/53 passed, 0 failed** |
+| Development JavaScript tests | **54/54 passed, 0 failed** |
 | Development Python source-verifier tests | **8/8 passed** using synthetic offline fixtures |
 | Development Vite production build | **Succeeded** in the same GitHub Actions run |
 | NASA primary source audit | **Official NASA URL retrieval + byte-for-byte public mirror match verified** (artifact attached to same run) |
 | Build outcome | Vite build successful; Render deployment status **live** at 2026-11-29 11:03:41 UTC |
 | Execution notes | An automated GitHub Actions run performed the updated tests. **No independent human laboratory/clinical audit** or additional real-browser test is claimed. |
 
-**Automated suite breakdown (development):** `src/immuneEngine.test.js` 14, `src/manualInput.test.js` 9, `src/nasaEvidence.test.js` 4, `src/immuneEngine.expanded.test.js` 10, `src/manualInput.expanded.test.js` 16 = **53 JavaScript unit tests**. Additionally, `scripts/test_verify_nasa_source.py` provides **8 Python tests** for CSV parsing, duplicate/missing values, byte equality and local-file provenance safeguards. These are *software test cases*, not clinical study participants.
+**Automated suite breakdown (development):** `src/immuneEngine.test.js` 14, `src/manualInput.test.js` 9, `src/nasaEvidence.test.js` 4, `src/immuneEngine.expanded.test.js` 10, `src/manualInput.expanded.test.js` 16 = **54 JavaScript unit tests**. Additionally, `scripts/test_verify_nasa_source.py` provides **8 Python tests** for CSV parsing, duplicate/missing values, byte equality and local-file provenance safeguards. These are *software test cases*, not clinical study participants.
 
 **Reproduce from an available source checkout:**
 
@@ -136,7 +136,7 @@ The code calculates NLR from these counts and a **preflight-only within-C001 med
 |---|---|---|
 | **P0 — COMPLETED (29 Nov)** | NASA-hosted transformed CBC file matched against separate mirror | [Actions run 46290777116](https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116), 9,317 bytes, matching SHA-256, C001 row validation, reusable `scripts/verify_nasa_source.py` |
 | **P0** | Preserve a defensible distinction between historical NASA hackathon submission and post-submission development | Link to original Space Apps submission receipt/version and commit references |
-| **P1 — PARTIALLY COMPLETED (29 Nov)** | Expand C1–C2 software tests | **53 JavaScript and 8 Python tests passed**; remaining: device-level metadata, larger fault-injection corpus and independent calibration/reference validation |
+| **P1 — PARTIALLY COMPLETED (29 Nov)** | Expand C1–C2 software tests | **54 JavaScript and 8 Python tests passed**; remaining: device-level metadata, larger fault-injection corpus and independent calibration/reference validation |
 | **P1** | Build an independently labeled benchmark for C3; never call synthetic-fixture success clinical accuracy | Dataset specification, expected labels, false-alert results and limitations |
 | **P1** | Complete C4–C6 participant and real-browser test protocol | Screenshots/logs, participant counts, task errors, timings and accessibility checks |
 | **P2** | Address cross-mode status wording: in the synthetic `INSUFFICIENT DATA` path the message currently also mentions “User-entered values” | Separate simulation/manual error text and regression test |
@@ -149,7 +149,7 @@ The code calculates NLR from these counts and a **preflight-only within-C001 med
 
 - [x] Review existing source-level test descriptions
 - [x] Confirm recorded Render production build outcome of **27 passed, 0 failed**
-- [x] Confirm development validation: **53 JS + 8 Python tests passed**
+- [x] Confirm development validation: **54 JS + 8 Python tests passed**
 - [x] Verify independent NASA-hosted transformed CSV download matches public mirror bytes
 - [x] Preserve explicit synthetic/manual/NASA-attributed provenance distinctions
 - [ ] Independent test rerun with recorded environment
