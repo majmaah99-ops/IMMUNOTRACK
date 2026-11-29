@@ -28,6 +28,10 @@ IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-20
 - Client-side processing: the analysis does not send data to a remote model or API.
 - Automated unit tests using Node's native test runner.
 
+## Validation evidence (draft)
+
+The [Validation Report (draft, 29 November 2026)](VALIDATION_REPORT.md) distinguishes the observed **27/27 unit-test passes and successful production build** from **pending** NASA original-source verification, clinical evaluation, false-alert benchmarking, user research, and browser testing. This is documentation of post-event development and **not part of the verified original Space Apps submission**.
+
 ## Competitive Advantage
 
 IMMUNOTRACK 2.0 is an exploratory research prototype. Its **design differentiators**, rather than experimentally established superiority over other products, are:
