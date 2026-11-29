@@ -142,7 +142,10 @@ def perform(args):
         primary, requested, actual_url, attempts = download_official()
         result["primary_acquisition"] = "NASA_OFFICIAL_DOWNLOAD"
         result["official_requested_url"] = requested
-        result["official_final_url"] = actual_url
+        # AWS redirect URLs may contain short-lived signed credentials; never put query tokens in public CI logs/artifacts.
+        redirect = urllib.parse.urlsplit(actual_url)
+        result["official_final_host"] = redirect.hostname
+        result["official_final_path"] = redirect.path
         result["official_api_attempts"] = attempts
     else:
         raise ValueError("Choose --download-official or --nasa-file")
