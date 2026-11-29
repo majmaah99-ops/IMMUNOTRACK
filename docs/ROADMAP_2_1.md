@@ -12,7 +12,7 @@ Status: **Approved by project owner on 24 November 2026**. This is a development
 ## Phase 0 — Eligibility and scientific traceability (mandatory review before award claims)
 
 - [ ] **A1** Obtain original NASA Space Apps 2026 project submission URL and evidence of successful submission and final submission timestamp. Keep status UNKNOWN until sourced.
-- [ ] **A2** Download primary NASA OSDR OSD-569/LSDS-7 CBC file; verify identity/columns/units, row C001 IDs, full-file checksum against public mirror, and independently recompute NLR. Current evidence uses a **third-party public mirror with original-file matching pending**. Do not silently replace the provenance label.
+- [x] **A2 — Source-file verification completed 29 Nov 2026:** [GitHub Actions run 46290777116](https://github.com/majmaah99-ops/IMMUNOTRACK/actions/runs/46290777116) downloaded the official NASA OSDR-569 transformed CBC file and confirmed byte-for-byte identity with the independent public mirror (9,317 bytes, SHA-256 `32e4f9c97d3b636b5d5c2e72dab8c4d3319dee64c437508b092dad04603b2b8f`). All four C001 sample IDs and relevant values matched. **This verifies file provenance only, not measurement or clinical accuracy.**
 - [ ] **A3** Confirm a NASA resource used in the program is included in the **specific Health Monitoring Software 2026 challenge resources**, and that usage satisfies the applicable eligibility criteria. A citation alone is not sufficient evidence of compliance.
 - [ ] **A4** Demonstrate an auditable, reproducible NASA-source analysis without reusing one subject's baseline for others. Record script, test inputs and computed outputs.
 - [ ] **A5** Audit third-party dataset, code, image, and AI assistance credits; add a license only after the repository owner explicitly selects rights for their original work. Do not choose a license unilaterally.
@@ -33,6 +33,9 @@ Status: **Approved by project owner on 24 November 2026**. This is a development
 - [ ] **B6** Local offline build/cache proof; distinguish browser-only calculations from genuine offline app loading.
 
 ## Phase 3 — Evaluation / evidence
+
+**29 November 2026 C1/C2 progress:** A GitHub Actions development-branch run passed **53/53 JavaScript tests**, **8/8 Python source-verifier fixture tests**, and a production build. The expanded cases include extreme arithmetic, unit-conversion overflow, missingness thresholds, calendar validity, sorting and provenance. C1/C2 remain partly open for *device-level quality and independent clinical/measurement validity*; see [`VALIDATION_REPORT.md`](../VALIDATION_REPORT.md).
+
 
 - [ ] **C1** Independent NLR arithmetic test vectors and units.
 - [ ] **C2** Missing, unverified, conflicting, duplicate, out-of-order inputs.
