@@ -31,7 +31,7 @@ export function analyzeScenario(scenario) {
   const missingFraction = missionRows.length ? missing / missionRows.length : 1;
   const chart = rows.map(r => ({ day:r.day, nlr:r.nlr, baseline, source:r.source || provenance, quality:r.quality }));
   if (baseline === null || baseline <= 0 || !missionRows.length || missingFraction > DEMO_SETTINGS.maxMissingFraction || !latest || latest.nlr === null) {
-    return { status:'insufficient', heading:'INSUFFICIENT DATA', message:'Missing, flagged/unusable, or insufficient measurements prevent trend interpretation. User-entered values have not been independently verified.', action:'Verify sample quality and repeat the measurement per the mission medical protocol.', baseline, changePercent:null, chart, evidence: { validBaseline:baselineRows.length, missing, total:missionRows.length } };
+    return { status:'insufficient', heading:'INSUFFICIENT DATA', message:manual ? 'Missing, flagged/unusable, or insufficient measurements prevent trend interpretation. User-entered values have not been independently verified.' : 'Missing, unverified, or insufficient synthetic measurements prevent a reliable demo trend interpretation.', action:'Verify sample quality and repeat the measurement per the mission medical protocol.', baseline, changePercent:null, chart, evidence: { validBaseline:baselineRows.length, missing, total:missionRows.length } };
   }
   const changePercent = ((latest.nlr - baseline) / baseline) * 100;
   const trend = missionRows.slice(-3);
