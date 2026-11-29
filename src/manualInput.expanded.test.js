@@ -95,3 +95,14 @@ test('C2: temporary manual input retains transparent provenance and has no NASA 
   assert.ok(scenario.readings.every(r=>r.quality==='entered'));
   assert.equal(scenario.mode,'manual');
 });
+
+test('C2: insufficient-data explanation never confuses simulated and manual input provenance',()=>{
+  const simulated=analyzeScenario(sim([day(1,'missing')]));
+  assert.equal(simulated.status,'insufficient');
+  assert.match(simulated.message,/synthetic/i);
+  assert.doesNotMatch(simulated.message,/User-entered/i);
+  const manuallyEntered=manualScenarioFromEntries([...refs,entry(4,'2026-02-04','mission','','','missing')]);
+  const manual=analyzeScenario(manuallyEntered);
+  assert.equal(manual.status,'insufficient');
+  assert.match(manual.message,/User-entered/i);
+});
