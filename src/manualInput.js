@@ -18,7 +18,9 @@ export function validateManualEntry(entry, current = []) {
     const n = Number(entry.neutrophils);
     const l = Number(entry.lymphocytes);
     if (String(entry.neutrophils).trim() === '' || String(entry.lymphocytes).trim() === '' ||
-      !Number.isFinite(n) || !Number.isFinite(l) || n < 0 || l <= 0) {
+      !Number.isFinite(n) || !Number.isFinite(l) || n < 0 || l <= 0 ||
+      !Number.isFinite(n * (entry.unit === '10³/µL' ? 1000 : 1)) ||
+      !Number.isFinite(l * (entry.unit === '10³/µL' ? 1000 : 1))) {
       return 'Enter non-negative neutrophils and positive lymphocytes; both values must be finite numbers.';
     }
   }
