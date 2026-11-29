@@ -30,7 +30,7 @@ IMMUNOTRACK 2.0 is designed to address NASA's Human Research Roadmap Gap **IM-20
 
 ## Validation evidence (draft)
 
-The [Validation Report (draft, 29 November 2026)](VALIDATION_REPORT.md) documents **53/53 JavaScript tests and 8/8 Python verifier tests passing on the development branch**, plus a **verified byte match** between the NASA-hosted OSD-569 transformed CSV and the public mirror. Clinical evaluation, false-alert benchmarking, user research, and browser testing remain open. This is documentation of post-event development and **not part of the verified original Space Apps submission**.
+The [Validation Report (draft, 29 November 2026)](VALIDATION_REPORT.md) documents **54/54 JavaScript tests and 8/8 Python verifier tests passing on the development branch**, plus a **verified byte match** between the NASA-hosted OSD-569 transformed CSV and the public mirror. Clinical evaluation, false-alert benchmarking, user research, and browser testing remain open. This is documentation of post-event development and **not part of the verified original Space Apps submission**.
 
 ## Competitive Advantage
 
